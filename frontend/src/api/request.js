@@ -1,4 +1,5 @@
-export const BASE_URL = 'http://localhost:8000'
+const raw = typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE_URL
+export const BASE_URL = (raw && String(raw).trim()) || 'http://localhost:8000'
 
 export function request({ url, method = 'GET', data }) {
   const token = uni.getStorageSync('caiyibi_token')

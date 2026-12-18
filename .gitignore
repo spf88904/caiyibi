@@ -5,6 +5,11 @@ __pycache__/
 backend/.env
 backend/uploads/
 
+# Generated Excel exports (keep fixtures under test-data/)
+compare-*.xlsx
+**/compare-export.xlsx
+exports/
+
 # Node
 node_modules/
 frontend/dist/

@@ -7,9 +7,33 @@
 			}
 		},
 		{
+			"path": "pages/quotes/quotes",
+			"style": {
+				"navigationBarTitleText": "报价单列表"
+			}
+		},
+		{
 			"path": "pages/upload/upload",
 			"style": {
 				"navigationBarTitleText": "上传报价单"
+			}
+		},
+		{
+			"path": "pages/compare/align",
+			"style": {
+				"navigationBarTitleText": "对齐确认"
+			}
+		},
+		{
+			"path": "pages/compare/result",
+			"style": {
+				"navigationBarTitleText": "比价结果"
+			}
+		},
+		{
+			"path": "pages/compare/history",
+			"style": {
+				"navigationBarTitleText": "历史比价"
 			}
 		},
 		{

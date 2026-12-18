@@ -3,7 +3,9 @@
     <view class="title">采易比</view>
     <view v-if="email" class="email">当前邮箱：{{ email }}</view>
     <view v-else class="hint">正在加载账号...</view>
-    <button class="btn" @click="goUpload">上传报价单</button>
+    <button class="btn" @click="goQuotes">报价单列表 / 比价</button>
+    <button class="btn ghost" @click="goUpload">上传报价单</button>
+    <button class="btn ghost" @click="goHistory">历史比价</button>
   </view>
 </template>
 
@@ -29,8 +31,14 @@ export default {
       .catch(() => {})
   },
   methods: {
+    goQuotes() {
+      uni.navigateTo({ url: '/pages/quotes/quotes' })
+    },
     goUpload() {
       uni.navigateTo({ url: '/pages/upload/upload' })
+    },
+    goHistory() {
+      uni.navigateTo({ url: '/pages/compare/history' })
     },
   },
 }
@@ -56,8 +64,13 @@ export default {
 }
 
 .btn {
-  margin-top: 48rpx;
+  margin-top: 32rpx;
   background: #1677ff;
   color: #fff;
+}
+
+.btn.ghost {
+  background: #f5f5f5;
+  color: #262626;
 }
 </style>

@@ -4,13 +4,17 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.quotes import quote_items_router, quotes_router
+from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
+from app.models.quote import Quote, QuoteItem  # noqa: F401
 from app.models.user import User  # noqa: F401
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    settings.upload_path.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
     yield
 
@@ -29,3 +33,5 @@ app.add_middleware(
 )
 
 app.include_router(auth_router, prefix="/api/auth", tags=["auth"])
+app.include_router(quotes_router, prefix="/api/quotes", tags=["quotes"])
+app.include_router(quote_items_router, prefix="/api/quote-items", tags=["quote-items"])

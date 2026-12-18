@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:8000'
+export const BASE_URL = 'http://localhost:8000'
 
 export function request({ url, method = 'GET', data }) {
   const token = uni.getStorageSync('caiyibi_token')

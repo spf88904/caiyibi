@@ -3,6 +3,7 @@
     <view class="title">采易比</view>
     <view v-if="email" class="email">当前邮箱：{{ email }}</view>
     <view v-else class="hint">正在加载账号...</view>
+    <button class="btn" @click="goUpload">上传报价单</button>
   </view>
 </template>
 
@@ -27,6 +28,11 @@ export default {
       })
       .catch(() => {})
   },
+  methods: {
+    goUpload() {
+      uni.navigateTo({ url: '/pages/upload/upload' })
+    },
+  },
 }
 </script>
 
@@ -47,5 +53,11 @@ export default {
 
 .hint {
   color: #8c8c8c;
+}
+
+.btn {
+  margin-top: 48rpx;
+  background: #1677ff;
+  color: #fff;
 }
 </style>

@@ -7,6 +7,12 @@
 			}
 		},
 		{
+			"path": "pages/upload/upload",
+			"style": {
+				"navigationBarTitleText": "上传报价单"
+			}
+		},
+		{
 			"path": "pages/login/login",
 			"style": {
 				"navigationBarTitleText": "登录"

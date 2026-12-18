@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 backend/.env
+backend/uploads/
 
 # Node
 node_modules/
